@@ -16,6 +16,12 @@ const categoryLabels: Record<Card['category'], string> = {
 };
 
 function CardFront({ card, onDetails, onDeleteCard, onToggleFavorite }: CardFrontProps) {
+  function deleteCard() {
+    const confirmed = window.confirm(`Удалить карточку «${card.title}»?`);
+    if (confirmed) {
+      onDeleteCard(card.id);
+    }
+  }
   return (
     <div className="card-front">
       <div className="card-image-wrap">
@@ -38,13 +44,7 @@ function CardFront({ card, onDetails, onDeleteCard, onToggleFavorite }: CardFron
             <button
               type="button"
               className="icon-btn delete-btn"
-              onClick={() => {
-                const confirmed = window.confirm(`Удалить карточку «${card.title}»?`);
-
-                if (confirmed) {
-                  onDeleteCard(card.id);
-                }
-              }}
+              onClick={deleteCard}
               aria-label="Удалить карточку"
             >
               ✕

@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react';
 import './AddCardForm.css';
 import type { Card, Category, Rarity } from '../../types';
+import StatInput from '../StatInput/StatInput';
+import FormField from '../FormField/FormField';
 
 type AddCardFormProps = {
   onAddCard: (card: Omit<Card, 'id' | 'isFavorite'>) => void;
@@ -21,6 +23,21 @@ function AddCardForm({ onAddCard }: AddCardFormProps) {
   const [isOpenCategory, setIsOpenCategory] = useState(false);
   const [isOpenRarity, setIsOpenRarity] = useState(false);
 
+  function resetForm() {
+    setTitle('');
+    setImage('');
+    setDescription('');
+    setCategory('');
+    setRarity('');
+    setPower('');
+    setDefense('');
+    setSpeed('');
+    setIsOpenTitle(false);
+    setIsOpenImage(false);
+    setIsOpenDescription(false);
+    setIsOpenCategory(false);
+    setIsOpenRarity(false);
+  }
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -38,11 +55,10 @@ function AddCardForm({ onAddCard }: AddCardFormProps) {
     setIsOpenDescription(isDescriptionEmpty);
     setIsOpenCategory(isCategoryEmpty);
     setIsOpenRarity(isRarityEmpty);
-    
+
     if (isTitleEmpty || isImageEmpty || isImageUrlInvalid || isDescriptionEmpty || isCategoryEmpty || isRarityEmpty) {
       return;
     }
-    
 
     onAddCard({
       title,
@@ -57,28 +73,13 @@ function AddCardForm({ onAddCard }: AddCardFormProps) {
       },
     });
 
-    
-    setTitle('');
-    setImage('');
-    setDescription('');
-    setCategory('');
-    setRarity('');
-    setPower('');
-    setDefense('');
-    setSpeed('');
-
-    setIsOpenTitle(false);
-    setIsOpenImage(false);
-    setIsOpenDescription(false);
-    setIsOpenCategory(false);
-    setIsOpenRarity(false);
+    resetForm();
   };
 
   return (
     <form className="add-card-form" noValidate onSubmit={handleSubmit}>
       <div className="form-grid">
-        <label className="field">
-          <span>Название</span>
+        <FormField label="Название">
           <input
             type="text"
             value={title}
@@ -86,10 +87,9 @@ function AddCardForm({ onAddCard }: AddCardFormProps) {
             placeholder="Например, Огненный лис"
           />
           <span className={`field-error ${isOpenTitle ? '' : 'not-open'}`}>Введите название</span>
-        </label>
+        </FormField>
 
-        <label className="field">
-          <span>Изображение (URL)</span>
+        <FormField label="Изображение (URL)">
           <input
             type="url"
             value={image}
@@ -97,10 +97,9 @@ function AddCardForm({ onAddCard }: AddCardFormProps) {
             placeholder="https://example.com/image.jpg"
           />
           <span className={`field-error ${isOpenImage ? '' : 'not-open'}`}>Введите URL изображения</span>
-        </label>
+        </FormField>
 
-        <label className="field field-full">
-          <span>Описание</span>
+        <FormField label="Описание" className="field-full">
           <textarea
             rows={3}
             value={description}
@@ -108,10 +107,9 @@ function AddCardForm({ onAddCard }: AddCardFormProps) {
             placeholder="Короткое описание карточки"
           />
           <span className={`field-error ${isOpenDescription ? '' : 'not-open'}`}>Введите описание</span>
-        </label>
+        </FormField>
 
-        <label className="field">
-          <span>Категория</span>
+        <FormField label="Категория">
           <select
             value={category}
             onChange={(event) => setCategory(event.target.value as Category)}
@@ -125,10 +123,9 @@ function AddCardForm({ onAddCard }: AddCardFormProps) {
             <option value="air">air</option>
           </select>
           <span className={`field-error ${isOpenCategory ? '' : 'not-open'}`}>Выберите категорию</span>
-        </label>
+        </FormField>
 
-        <label className="field">
-          <span>Редкость</span>
+        <FormField label="Редкость">
           <select
             value={rarity}
             onChange={(event) => setRarity(event.target.value as Rarity)}
@@ -142,43 +139,11 @@ function AddCardForm({ onAddCard }: AddCardFormProps) {
             <option value="legendary">legendary</option>
           </select>
           <span className={`field-error ${isOpenRarity ? '' : 'not-open'}`}>Выберите редкость</span>
-        </label>
+        </FormField>
 
-        <label className="field">
-          <span>Сила (0–100)</span>
-          <input
-            type="number"
-            min={0}
-            max={100}
-            value={power}
-            onChange={(event) => setPower(event.target.value)}
-            placeholder="0"
-          />
-        </label>
-
-        <label className="field">
-          <span>Защита (0–100)</span>
-          <input
-            type="number"
-            min={0}
-            max={100}
-            value={defense}
-            onChange={(event) => setDefense(event.target.value)}
-            placeholder="0"
-          />
-        </label>
-
-        <label className="field pb-10">
-          <span>Скорость (0–100)</span>
-          <input
-            type="number"
-            min={0}
-            max={100}
-            value={speed}
-            onChange={(event) => setSpeed(event.target.value)}
-            placeholder="0"
-          />
-        </label>
+        <StatInput label="Сила (0–100)" value={power} onChange={setPower} className="field"/>
+        <StatInput label="Защита (0–100)" value={defense} onChange={setDefense} className="field"/>
+        <StatInput label="Скорость (0–100)" value={speed} onChange={setSpeed} className="field pb-10"/>
       </div>
 
       <button type="submit" className="primary-btn submit-btn">
@@ -189,4 +154,3 @@ function AddCardForm({ onAddCard }: AddCardFormProps) {
 }
 
 export default AddCardForm;
-
